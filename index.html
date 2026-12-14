@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="One simple page for all your important links.">
+  <title>Bio — Your links, together</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark"><i class="fa-solid fa-link"></i></span> Bio</a>
+    <nav id="topNav">
+      <a href="#how-it-works">How it works</a>
+      <button class="btn btn-outline" data-view="login">Log in</button>
+      <button class="btn btn-primary" data-view="signup">Create account</button>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <section id="notice" class="notice hidden" role="status"></section>
+
+    <section id="homeView" class="view">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">YOUR ONLINE HOME</span>
+          <h1>All your links.<br><span>One simple page.</span></h1>
+          <p>Create a profile, add your social accounts, and share one link with everyone.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-large" data-view="signup">Get started <i class="fa-solid fa-arrow-right"></i></button>
+            <button class="btn btn-outline btn-large" data-view="login">I already have an account</button>
+          </div>
+          <p class="small-note">Free to get started. No coding needed to manage your links.</p>
+        </div>
+        <div class="preview-card">
+          <div class="preview-avatar"><i class="fa-solid fa-user"></i></div>
+          <h3>Your Name</h3>
+          <p>Creator • Basketball • Community</p>
+          <div class="preview-link"> <i class="fa-brands fa-instagram"></i> Instagram <i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+          <div class="preview-link"><i class="fa-brands fa-youtube"></i> YouTube <i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+          <div class="preview-link"><i class="fa-brands fa-x-twitter"></i> Follow on X <i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+          <span class="preview-url">bio.example/yourname</span>
+        </div>
+      </div>
+
+      <section id="how-it-works" class="features">
+        <div><span class="feature-icon"><i class="fa-solid fa-user-plus"></i></span><h3>Create an account</h3><p>Register with your email and choose a username.</p></div>
+        <div><span class="feature-icon"><i class="fa-solid fa-pen-to-square"></i></span><h3>Build your profile</h3><p>Add a bio, profile photo and your important links.</p></div>
+        <div><span class="feature-icon"><i class="fa-solid fa-share-nodes"></i></span><h3>Share your page</h3><p>Your public profile has a shareable address.</p></div>
+      </section>
+    </section>
+
+    <section id="signupView" class="view hidden">
+      <div class="auth-card">
+        <button class="back-link" data-view="home"><i class="fa-solid fa-arrow-left"></i> Home</button>
+        <h1>Create your account</h1><p class="muted">Start building your personal link page.</p>
+        <form id="signupForm">
+          <label>Display name<input name="display_name" required maxlength="50" placeholder="e.g. Daniel"></label>
+          <label>Username<input name="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" placeholder="e.g. daniel_links"><small>Letters, numbers and underscores only.</small></label>
+          <label>Email address<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+          <label>Password<input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label>
+          <button class="btn btn-primary full" type="submit">Create account</button>
+        </form>
+        <p class="switch-auth">Already registered? <button class="text-button" data-view="login">Log in</button></p>
+      </div>
+    </section>
+
+    <section id="loginView" class="view hidden">
+      <div class="auth-card">
+        <button class="back-link" data-view="home"><i class="fa-solid fa-arrow-left"></i> Home</button>
+        <h1>Welcome back</h1><p class="muted">Log in to manage your profile and links.</p>
+        <form id="loginForm">
+          <label>Email address<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+          <label>Password<input name="password" type="password" required autocomplete="current-password" placeholder="Your password"></label>
+          <button class="btn btn-primary full" type="submit">Log in</button>
+        </form>
+        <p class="switch-auth"><button class="text-button" id="forgotPasswordBtn" type="button">Forgot your password?</button></p>
+        <p class="switch-auth">New here? <button class="text-button" data-view="signup">Create an account</button></p>
+      </div>
+    </section>
+
+    <section id="resetView" class="view hidden">
+      <div class="auth-card">
+        <button class="back-link" data-view="login"><i class="fa-solid fa-arrow-left"></i> Back to login</button>
+        <h1>Choose a new password</h1><p class="muted">Enter a new password for your Bio account.</p>
+        <form id="resetForm">
+          <label>New password<input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label>
+          <button class="btn btn-primary full" type="submit">Update password</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="dashboardView" class="view hidden">
+      <div class="dashboard-heading">
+        <div><span class="eyebrow">YOUR WORKSPACE</span><h1>Dashboard</h1><p class="muted">Manage your public profile and links.</p></div>
+        <button class="btn btn-outline" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+      </div>
+      <div class="dashboard-grid">
+        <aside class="dashboard-menu">
+          <button class="menu-item active" data-panel="profilePanel"><i class="fa-regular fa-user"></i> Profile</button>
+          <button class="menu-item" data-panel="linksPanel"><i class="fa-solid fa-link"></i> My links</button>
+          <button class="menu-item" data-panel="settingsPanel"><i class="fa-solid fa-gear"></i> Settings</button>
+        </aside>
+
+        <div class="dashboard-content">
+          <section id="profilePanel" class="panel">
+            <h2>Profile overview</h2>
+            <div id="dashboardProfile" class="profile-summary"></div>
+            <div class="share-row"><input id="shareUrl" readonly aria-label="Your public profile address"><button class="btn btn-primary" id="copyProfileBtn"><i class="fa-regular fa-copy"></i> Copy</button></div>
+            <p class="muted small">Anyone with this address can view your public profile and links.</p>
+          </section>
+
+          <section id="linksPanel" class="panel hidden">
+            <h2>My links</h2>
+            <p class="muted">Add websites and social profiles to your public page.</p>
+            <form id="addLinkForm" class="add-link-form">
+              <label>Link title<input name="title" required maxlength="50" placeholder="e.g. My YouTube channel"></label>
+              <label>Website address<input name="url" type="url" required placeholder="https://example.com"></label>
+              <button class="btn btn-primary" type="submit"><i class="fa-solid fa-plus"></i> Add link</button>
+            </form>
+            <div id="manageLinks" class="manage-links"></div>
+          </section>
+
+          <section id="settingsPanel" class="panel hidden">
+            <h2>Profile settings</h2>
+            <form id="settingsForm">
+              <label>Display name<input name="display_name" required maxlength="50"></label>
+              <label>Username<input name="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+"><small>Changing your username changes your public profile address.</small></label>
+              <label>Short bio<textarea name="bio" rows="3" maxlength="160" placeholder="Tell people a little about yourself"></textarea></label>
+              <label>Profile photo URL<input name="avatar_url" type="url" placeholder="https://example.com/photo.jpg"><small>Or upload an image below. Uploading replaces the current profile photo.</small></label>
+              <label>Upload profile photo<input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp"><small>PNG, JPG or WebP. Maximum 3 MB.</small></label>
+              <button class="btn btn-primary" type="submit">Save changes</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="publicView" class="view hidden">
+      <div class="public-toolbar"><a href="./" class="brand"><span class="brand-mark"><i class="fa-solid fa-link"></i></span> Bio</a><button id="publicLoginBtn" class="btn btn-outline">Create your own page</button></div>
+      <div id="publicProfile" class="public-profile"></div>
+    </section>
+  </main>
+
+  <footer><p>© <span id="year"></span> Bio. Your links, together.</p></footer>
+</body>
+</html>
