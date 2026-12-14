@@ -1,6 +1,6 @@
 // 1. Create a Supabase project, then paste its Project URL and anon/public key below.
-const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL_HERE";
-const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_KEY_HERE";
+const SUPABASE_URL = "sb_publishable__xNVf0sUw1OQlu6Gb2mqRQ_H8ycakpc";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd3Zmt4ZWlqbGd2c2duamdtaXp5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMDIzNDEsImV4cCI6MjExMjY3ODM0MX0.5kEgERM3rkiTDWUHKdAIGXx-Zlf2aE2aVof3Iy9ta_g";
 
 const configured = SUPABASE_URL.startsWith("https://") &&
   !SUPABASE_URL.includes("PASTE_") &&
